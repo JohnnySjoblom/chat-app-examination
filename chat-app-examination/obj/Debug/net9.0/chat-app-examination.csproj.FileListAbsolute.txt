@@ -1,0 +1,6 @@
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.csproj.AssemblyReference.cache
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.GeneratedMSBuildEditorConfig.editorconfig
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.AssemblyInfoInputs.cache
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.AssemblyInfo.cs
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.csproj.CoreCompileInputs.cache
+C:\Medieinstitutet\chat-app-examination\chat-app-examination\obj\Debug\net9.0\chat-app-examination.sourcelink.json

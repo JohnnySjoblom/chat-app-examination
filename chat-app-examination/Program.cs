@@ -9,7 +9,7 @@ namespace chat_app_examination
     {
             private static SocketIO _socket;
             
-            static void Main(string[] args)
+            static async Task Main(string[] args) 
             {
 
                 _socket = new SocketIO("wss://api.leetcode.se", new SocketIOOptions
@@ -37,9 +37,9 @@ namespace chat_app_examination
                     Console.WriteLine("Disconnected from the server.");
                 };
 
-                _socket.ConnectAsync().Wait();
+                 await _socket.ConnectAsync().Wait();
 
-                Console.WriteLine("Press Enter to exit...");
+                Console.WriteLine("Press a key to Exit...");
                 Console.ReadKey();
                 _socket.DisconnectAsync().Wait();
 
