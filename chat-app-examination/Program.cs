@@ -24,7 +24,7 @@ namespace chat_app_examination
             _socket.OnConnected += async (sender, eventArgs) =>  
                 {
                     Console.WriteLine("Connected to the server.");
-                    await _socket.EmitAsync("join", "Hello from Chat App!");
+                    await _socket.EmitAsync("newMessage", "Welcome to the chat!");
                 };
             _socket.OnDisconnected += (sender, eventArgs) =>
                 {
@@ -47,7 +47,7 @@ namespace chat_app_examination
                     break;
 
 
-                await _socket.EmitAsync("message", message);
+                await _socket.EmitAsync("newMessage", message);
             }
 
          await _socket.DisconnectAsync();
