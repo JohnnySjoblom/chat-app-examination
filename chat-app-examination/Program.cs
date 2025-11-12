@@ -1,52 +1,64 @@
-﻿using System;
-using SocketIOClient;
+﻿
 
 namespace chat_app_examination
 {
-
-
     class Program
     {
-            private static SocketIO _socket;
-            
-            static async Task Main(string[] args) 
-            {
+        private static SocketIOClient.SocketIO? _socket;
 
-                _socket = new SocketIO("wss://api.leetcode.se", new SocketIOOptions
-                {
+        static async Task Main(string[] args)
+        {
+
+        
+            _socket = new SocketIOClient.SocketIO("wss://api.leetcode.se", new SocketIOClient.SocketIOOptions
+                { 
                     Path = "/sys25d"
-                });
-
-                //event handler for new messages
-                _socket.On("newMessage", response =>
+                });          
+                    
+            _socket.On("newMessage", response =>
                 {
                     var receivedMessage= response.GetValue<string>();
                     Console.WriteLine($"New message: {receivedMessage}");
-                    
+                        
                 });
-
-
-                _socket.OnConnected += async (sender, eventArgs) =>  
+            _socket.OnConnected += async (sender, eventArgs) =>  
                 {
                     Console.WriteLine("Connected to the server.");
                     await _socket.EmitAsync("join", "Hello from Chat App!");
                 };
-
-                _socket.OnDisconnected += (sender, eventArgs) =>
+            _socket.OnDisconnected += (sender, eventArgs) =>
                 {
                     Console.WriteLine("Disconnected from the server.");
                 };
+                    await _socket.ConnectAsync();
+                    await Task.Delay(1000);
 
-                 await _socket.ConnectAsync().Wait();
+                    Console.WriteLine("Successfully connected. Type 'exit' to disconnect.");
 
-                Console.WriteLine("Press a key to Exit...");
-                Console.ReadKey();
-                _socket.DisconnectAsync().Wait();
+            while (true)
+            {
 
+                string? message = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(message))
+                    continue;
+
+                if (message.ToLower() == "exit")
+                    break;
+
+
+                await _socket.EmitAsync("message", message);
             }
 
+         await _socket.DisconnectAsync();
+         Console.WriteLine("Disconnected. Press a key to exit.");
+         Console.ReadKey();
 
+
+                    
+                    
+
+        }
 
     }    
 }      
-
