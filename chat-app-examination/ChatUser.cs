@@ -26,19 +26,22 @@ namespace chat_app_examination
             _socket.On("newMessage", response =>
             {
                 var receivedMessage = response.GetValue<string>();
-                Console.WriteLine($"New message: {receivedMessage}");
+                string timeStamp = DateTime.Now.ToString("HH:mm:ss");
+                Console.WriteLine($"[{timeStamp}] {receivedMessage}");
 
             });
 
             _socket.OnConnected += async (sender, eventArgs) =>
             {
-                Console.WriteLine($"Connected as {Username}");
-                await _socket.EmitAsync("newMessage", $"{Username} has joined.");
+                string timeStamp = DateTime.Now.ToString("HH:mm:ss");
+                Console.WriteLine($"[{timeStamp}]Connected as {Username}");
+                await _socket.EmitAsync("newMessage", $"[{timeStamp}] {Username} has joined.");
             };
 
             _socket.OnDisconnected += (sender, eventArgs) =>
             {
-                Console.WriteLine($"{Username} disconnected.");
+                string timeStamp = DateTime.Now.ToString("HH:mm:ss");
+                Console.WriteLine($"[{timeStamp}] {Username} has left the chat.");
             };
 
             await _socket.ConnectAsync();
@@ -52,9 +55,10 @@ namespace chat_app_examination
                     continue;
 
                 if (message.ToLower() == "exit")
-                    break;
-
-                await _socket.EmitAsync("newMessage", $"{Username}: {message}");
+                     break;
+                    
+                    string messageTimeStamp = DateTime.Now.ToString("HH:mm:ss");
+                    await _socket.EmitAsync("newMessage", $"[{messageTimeStamp}] {Username}: {message}");
             }
 
             await _socket.DisconnectAsync();
