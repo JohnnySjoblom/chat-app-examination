@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("chat-app-examination")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f60ddd017f5c53672d10f9cb16d61f38af7647d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cd821b5b1594822a9bf629d161c1de8c3884f0a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("chat-app-examination")]
 [assembly: System.Reflection.AssemblyTitleAttribute("chat-app-examination")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
