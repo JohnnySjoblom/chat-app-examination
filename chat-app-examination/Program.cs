@@ -1,4 +1,5 @@
-﻿
+﻿using System;
+using System.Threading.Tasks;
 
 namespace chat_app_examination
 {
@@ -33,7 +34,7 @@ namespace chat_app_examination
                     await _socket.ConnectAsync();
                     await Task.Delay(1000);
 
-                    Console.WriteLine("Successfully connected. Type 'exit' to disconnect.");
+                    Console.WriteLine("Successfully connected. Feel free to chat. Type 'exit' to disconnect.");
 
             while (true)
             {
