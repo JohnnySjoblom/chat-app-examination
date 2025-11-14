@@ -1,16 +1,13 @@
-using System.Net.Sockets;
 using SocketIOClient;
 namespace chat_app_examination
 {
-    public class ChatUser
+    public class ChatUser : User
     {
         public SocketIOClient.SocketIO _socket;
-        public string Username { get; }
 
-        public ChatUser(string username)
+        public ChatUser(string username) : base(username)
         {
-            Username = username;
-             
+                       
             _socket = new SocketIOClient.SocketIO("wss://leetcode.se", new SocketIOOptions
             {
                 Path = "/sys25d"
