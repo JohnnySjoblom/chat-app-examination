@@ -1,3 +1,4 @@
+using SocketIOClient;
 namespace chat_app_examination
 {
     public class User
@@ -11,5 +12,5 @@ namespace chat_app_examination
             }
             Username = username;
         }
-    }           //ensure user gets a username
+    }           
 }

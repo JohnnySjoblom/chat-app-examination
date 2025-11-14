@@ -1,7 +1,4 @@
-﻿using System;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
-
+﻿using SocketIOClient;
 namespace chat_app_examination
 {
 
@@ -9,10 +6,25 @@ namespace chat_app_examination
     {
         static async Task Main(string[] args)
         {
-            Console.WriteLine("Please enter your username:");
-            string username = Console.ReadLine() ?? "User";
+            string username = "";
 
-            ChatUser user = new ChatUser(username);
+            while (true)
+            {
+                Console.WriteLine("Please enter your username:");
+                username = Console.ReadLine() ?? "";
+
+                if (string.IsNullOrWhiteSpace(username))
+                {
+                    Console.WriteLine("You must enter a username. Try again.");                   
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+
+            var user = new ChatUser(username);
 
             await user.ConnectAsync();
 
